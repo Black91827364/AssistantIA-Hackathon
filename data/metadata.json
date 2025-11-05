@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "titre": "passeport",
+    "url": "https://www.servicepublic.gov.bf/passeport"
+  },
+  {
+    "id": 2,
+    "titre": "CNIB",
+    "url": "https://www.servicepublic.gov.bf/cni"
+  },
+  {
+    "id": 3,
+    "titre": "Casier Judiciaire",
+    "url": "https://www.servicepublic.gov.bf/casier-judiciaire"
+  },
+  {
+    "id": 4,
+    "titre": "permis de conduire",
+    "url": "https://www.servicepublic.gov.bf/permis-de-conduire"
+  }
+]

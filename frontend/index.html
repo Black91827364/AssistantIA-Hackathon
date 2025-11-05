@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doc-Advisor</title>
+<style>
+  /* Global styles */
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #e0f0ff, #ffffff);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  header, footer {
+    width: 100%;
+    text-align: center;
+    background: #005a9e;
+    color: white;
+    padding: 15px 0;
+    font-size: 1.4em;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 600px; /* un peu plus large que 500px */
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #005a9e;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+    color: #333;
+  }
+
+  button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #0078d4;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  button:hover {
+    background: #005a9e;
+  }
+
+  #response {
+    margin-top: 20px;
+    background: #e6f0ff;
+    padding: 20px;
+    border-radius: 8px;
+    min-height: 100px; /* plus grand */
+    white-space: pre-line;
+    color: #333;
+    font-size: 0.95em;
+    text-align: left; /* aligner texte à gauche */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  @media (max-width: 600px) {
+    .card {
+      padding: 20px 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>Doc-Advisor</header>
+
+<main>
+  <div class="card">
+    <h2>❓ Pose ta question</h2>
+    <input type="text" id="questionInput" placeholder="Ex. Quelle est la procédure pour obtenir une CNIB ?" />
+    <label><input type="checkbox" id="modeReflechi" /> Mode réfléchi</label>
+    <button onclick="generateResponse()">Obtenir une réponse</button>
+    <div id="response"></div>
+  </div>
+</main>
+
+<footer>Hackathon 2025</footer>
+
+<script>
+async function generateResponse() {
+  const question = document.getElementById("questionInput").value.trim();
+  const modeReflechi = document.getElementById("modeReflechi").checked;
+  const responseBox = document.getElementById("response");
+  responseBox.innerText = "⏳ Génération en cours...";
+
+  if(!question) {
+    responseBox.innerText = "❗ Veuillez entrer une question.";
+    return;
+  }
+
+  try {
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, mode_reflechi: modeReflechi })
+    });
+    const data = await res.json();
+    responseBox.innerText = data.reponse || "Erreur lors de la génération.";
+  } catch(e) {
+    responseBox.innerText = "❌ Erreur de connexion au serveur.";
+    console.error(e);
+  }
+}
+</script>
+
+</body>
+</html>
